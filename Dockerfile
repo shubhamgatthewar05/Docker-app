@@ -1,10 +1,15 @@
-FROM python:3.7
+FROM python:3.11-slim 
 
 WORKDIR /app
 
-COPY . /app
+COPY requirement.txt requirement.txt
 
-RUN pip install -r requirement.txt
+
+
+RUN pip install --no-cache-dir -r requirement.txt
+
+COPY . .
+
 
 EXPOSE 5000
 
